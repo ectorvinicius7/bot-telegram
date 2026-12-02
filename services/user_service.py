@@ -34,3 +34,13 @@ def subscribe_user(telegram_id):
 
     conn.commit()
     conn.close()
+
+
+def get_subscribed_users():
+    conn = get_connection()
+    cursor = conn.cursor()
+    rows = cursor.execute(
+        "SELECT telegram_id FROM users WHERE is_subscribed = 1"
+    ).fetchall()
+    conn.close()
+    return [row["telegram_id"] for row in rows]

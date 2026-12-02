@@ -8,6 +8,8 @@ from config import BOT_TOKEN
 from handlers.start import start
 from handlers.promotions import subscribe_promotions
 from database.init_db import init_database
+from config import PROMOTION_INTERVAL_MINUTES
+from services.promotion_service import publish_new_promotions
 
 
 def main():
@@ -29,6 +31,12 @@ def main():
             subscribe_promotions,
             pattern="^subscribe$"
         )
+    )
+
+    app.job_queue.run_repeating(
+        publish_new_promotions,
+        interval=PROMOTION_INTERVAL_MINUTES * 60,
+        first=10,
     )
 
     print("🤖 Bot iniciado!")
